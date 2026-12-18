@@ -23,11 +23,19 @@ It is one agent step on the Fling MCP server. The agent decides the page and cal
 tools itself; the workflow only fixes which server it can reach (this one, in this workflow
 only) and the credential.
 
-## Requirements
+## Prerequisites
 
-- Last Light **v0.54.1** or later (MCP servers in the `pi:` block, opt-in per workflow).
-- A Fling server and an account for the bot to publish as. Use a service account: every run
-  acts as whoever signed in.
+- [ ] **Last Light v0.54.1 or later.** MCP servers in the `pi:` block, opt-in per workflow.
+- [ ] **A Fling server**, such as [infinitesoftwarefactory.com](https://infinitesoftwarefactory.com),
+      with an account for the bot to publish as. Use a service account: every run acts as
+      whoever signed in, and the sites it creates are open to all signed-in members of that
+      Fling server.
+- [ ] **The Fling MCP server configured on your Last Light instance and enabled for this
+      workflow:** `pi.mcp.servers.fling` with `oauth: {}`, listed under `pi.workflows.fling`
+      (the [`config.yaml`](config.yaml) snippet does both). The instance must be able to reach
+      the server on HTTPS (port 443); the deploy adds its host to the sandbox egress allowlist.
+- [ ] **The bot signed in to Fling** (`lastlight mcp login fling`, step 4 below). Until then the
+      workflow runs without Fling and says it couldn't publish.
 
 ## Install
 

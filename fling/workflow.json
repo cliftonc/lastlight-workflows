@@ -1,0 +1,18 @@
+{
+  "name": "fling",
+  "summary": "Publish a page about an issue, a PR or a Slack request to a per-repo Fling site, and reply with the link.",
+  "lastlight": ">=0.54.1",
+  "prerequisites": [
+    "A Fling server (e.g. infinitesoftwarefactory.com) and an account for the bot to publish as",
+    "The Fling MCP server configured on the instance (pi.mcp.servers.fling, oauth) and enabled for this workflow (pi.workflows.fling)",
+    "The bot signed in to Fling: lastlight mcp login fling"
+  ],
+  "mcpServers": ["fling"],
+  "triggers": [
+    "@<bot> fling … on an issue or PR",
+    "a comment or Slack message classified as a fling request (Slack: must name a repo)"
+  ],
+  "githubAccess": "read",
+  "files": ["workflows/fling.ts", "workflows/prompts/fling.md"],
+  "config": "config.yaml"
+}
